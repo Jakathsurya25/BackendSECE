@@ -5,6 +5,7 @@ const helmet = require('helmet')
 const connection = require('./config/db')
 const limiter = require('./middlewares/ratelimit')
 const globalerrors =  require('./middlewares/globalcatches')
+let compression = require('compression')
 const app = express()
 const port =process.env.PORT || 3000
 
@@ -18,7 +19,8 @@ app.use(limiter)
 app.use(helmet())
 app.use('/',productrouter)
 app.use('/api',userrouter) 
-app.use(globalerrors)
+app.use(compression)
+app.use(globalerrors())
 app.get('/health',(req,res)=>{
     res.json({msg:"server is active 🟢"})
 })
